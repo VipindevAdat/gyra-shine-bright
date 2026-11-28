@@ -9,6 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Mail, MapPin, Globe, Send, CheckCircle, Award } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+const CONTACT_EMAIL = "info@thinkgyra.org";
+
 const Contact = () => {
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
@@ -22,14 +24,56 @@ const Contact = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // For now just show success — backend will be added with Lovable Cloud
-    setSubmitted(true);
-    toast({
-      title: "Registration received!",
-      description: "We'll get back to you within 2-3 business days.",
-    });
+    if (!formData.role) {
+      toast({ title: "Please select your role", variant: "destructive" });
+      return;
+    }
+
+    setSending(true);
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          Name: formData.name,
+          Email: formData.email,
+          Role: formData.role,
+          "Student Name": formData.studentName,
+          Grade: formData.grade,
+          School: formData.school,
+          Message: formData.message,
+          _subject: `New GYRA registration: ${formData.name}`,
+          _replyto: formData.email,
+          _template: "table",
+          _captcha: "false",
+          _honey: honeypot,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") {
+        throw new Error(data.message || "Submission failed");
+      }
+
+      setSubmitted(true);
+      setFormData({ name: "", email: "", role: "", studentName: "", grade: "", school: "", message: "" });
+      toast({
+        title: "Registration received!",
+        description: "We'll get back to you within 2-3 business days.",
+      });
+    } catch {
+      toast({
+        title: "Couldn't send your registration",
+        description: `Please try again, or email us directly at ${CONTACT_EMAIL}.`,
+        variant: "destructive",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleChange = (field: string, value: string) => {
@@ -120,9 +164,21 @@ const Contact = () => {
                       <Textarea id="message" value={formData.message} onChange={(e) => handleChange("message", e.target.value)} placeholder="Any questions or additional information..." rows={4} />
                     </div>
 
-                    <Button type="submit" className="bg-gradient-hero hover:opacity-90 transition-opacity w-full sm:w-auto px-8">
+                    {/* Honeypot field for bots — hidden from real users */}
+                    <input
+                      type="text"
+                      name="_honey"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
+
+                    <Button type="submit" disabled={sending} className="bg-gradient-hero hover:opacity-90 transition-opacity w-full sm:w-auto px-8">
                       <Send className="mr-2" size={16} />
-                      Submit Registration
+                      {sending ? "Sending..." : "Submit Registration"}
                     </Button>
                   </form>
                 )}
