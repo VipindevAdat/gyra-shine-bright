@@ -21,8 +21,8 @@ const paypalButtonCss = `
 const stats = [
   { value: "2,000+", label: "Students" },
   { value: "100+", label: "Volunteer scientists" },
-  { value: "200+", label: "Partner schools" },
-  { value: "5", label: "Countries" },
+  { value: "100+", label: "Partner schools" },
+  { value: "5+", label: "Countries" },
 ];
 
 const impacts = [
@@ -76,8 +76,8 @@ const Donate = () => (
               </h2>
               <p className="text-muted-foreground leading-relaxed">
                 Since our beginning, our community has grown to more than 2,000
-                students, 100+ volunteer scientists and 200+ partner schools
-                across 5 countries. Through our Laureate and Fellow programs,
+                students, 100+ volunteer scientists and 100+ partner schools
+                in more than 5 countries. Through our Laureate and Fellow programs,
                 students learn to ask meaningful questions, study evidence and
                 share their findings. Our International Research Conference for
                 Children (IRCC) gives them a stage to present their work.
