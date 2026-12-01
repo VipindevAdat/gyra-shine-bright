@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Programs", path: "/programs" },
   { label: "Why GYRA", path: "/why-gyra" },
   { label: "About", path: "/about" },
+  { label: "Donate", path: "/donate" },
   { label: "Contact", path: "/contact" },
 ];
 

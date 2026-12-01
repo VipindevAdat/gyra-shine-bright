@@ -28,6 +28,7 @@ const Footer = () => (
               { label: "Programs", path: "/programs" },
               { label: "Why GYRA", path: "/why-gyra" },
               { label: "About Us", path: "/about" },
+              { label: "Donate", path: "/donate" },
               { label: "Contact", path: "/contact" },
             ].map((l) => (
               <li key={l.path}>
