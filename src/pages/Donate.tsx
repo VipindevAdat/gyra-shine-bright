@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import donateQr from "@/assets/donate-qr.png.asset.json";
+import donateQRImg from "@/assets/donate-qr.png";
 import {
   Accessibility,
   GraduationCap,
@@ -199,7 +200,7 @@ const Donate = () => (
                   Or scan to donate
                 </p>
                 <img
-                  src={donateQr.url}
+                  src={donateQRImg}
                   alt="QR code that opens the GYRA donation page on PayPal"
                   className="w-40 h-40 object-contain bg-card rounded-lg border border-border p-2"
                 />
