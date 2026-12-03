@@ -192,6 +192,26 @@ const Donate = () => (
                   Choose any amount on the next page.
                 </p>
               </div>
+              
+              {/* QR code */}
+              <div className="flex flex-col items-center gap-3 md:justify-between">
+                <p className="text-sm font-medium text-foreground">
+                  Or scan to donate
+                </p>
+                <img
+                  src={donateQr.url}
+                  alt="QR code that opens the GYRA donation page on PayPal"
+                  className="w-40 h-40 object-contain bg-card rounded-lg border border-border p-2"
+                />
+                <p className="text-xs text-muted-foreground text-center">
+                  <span className="md:hidden">
+                    Scan with another device, or use the button above.
+                  </span>
+                  <span className="hidden md:inline">
+                    Scan with another device, or use the button on the left.
+                  </span>
+                </p>
+              </div>
 
             </div>
 
