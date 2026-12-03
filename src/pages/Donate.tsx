@@ -64,6 +64,103 @@ const Donate = () => (
         </div>
       </section>
 
+      {/* Donate */}
+      <section className="py-16 lg:py-20 bg-muted">
+        <div className="container max-w-4xl">
+          <div className="bg-card rounded-2xl shadow-elevated p-8 lg:p-12">
+            <div className="text-center mb-10">
+              <div className="w-12 h-12 rounded-full bg-teal-light flex items-center justify-center mx-auto mb-4">
+                <Heart className="text-primary" size={22} />
+              </div>
+              <h2 className="text-2xl lg:text-3xl font-heading font-extrabold text-foreground">
+                Make a donation
+              </h2>
+              <p className="text-muted-foreground mt-2 max-w-md mx-auto">
+                Choose any amount. You'll be taken to PayPal to complete your
+                gift securely.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-stretch">
+              {/* PayPal button */}
+              <div className="flex flex-col items-center gap-3 md:justify-between">
+                <p className="text-sm font-medium text-foreground">
+                  Donate with PayPal
+                </p>
+                <style>{paypalButtonCss}</style>
+                <form
+                  action={PAYPAL_FORM_ACTION}
+                  method="post"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-grid",
+                    justifyItems: "center",
+                    alignContent: "start",
+                    gap: "0.5rem",
+                  }}
+                >
+                  <input
+                    className={`pp-${PAYPAL_BUTTON_ID}`}
+                    type="submit"
+                    value="Donate Now"
+                  />
+                  <img
+                    src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg"
+                    alt="cards"
+                  />
+                  <section style={{ fontSize: "0.75rem" }}>
+                    {" "}
+                    Powered by{" "}
+                    <img
+                      src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg"
+                      alt="paypal"
+                      style={{ height: "0.875rem", verticalAlign: "middle" }}
+                    />
+                  </section>
+                </form>
+                <p className="text-xs text-muted-foreground text-center">
+                  Choose any amount on the next page.
+                </p>
+              </div>
+
+              {/* QR code */}
+              <div className="flex flex-col items-center gap-3 md:justify-between">
+                <p className="text-sm font-medium text-foreground">
+                  Or scan to donate
+                </p>
+                <img
+                  src={donateQRImg}
+                  alt="QR code that opens the GYRA donation page on PayPal"
+                  className="w-40 h-40 object-contain bg-card rounded-lg border border-border p-2"
+                />
+                <p className="text-xs text-muted-foreground text-center">
+                  <span className="md:hidden">
+                    Scan with another device, or use the button above.
+                  </span>
+                  <span className="hidden md:inline">
+                    Scan with another device, or use the button on the left.
+                  </span>
+                </p>
+              </div>
+
+            </div>
+
+            <div className="border-t border-border mt-10 pt-6 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-muted-foreground">
+              <span className="flex items-center gap-2">
+                <ShieldCheck size={14} className="text-primary" />
+                Secure payment processed by PayPal
+              </span>
+              <span className="hidden sm:inline">•</span>
+              <span className="flex items-start sm:items-center gap-2">
+                <Sparkles size={14} className="text-primary shrink-0 mt-0.5 sm:mt-0" />
+                GYRA is a registered nonprofit — Charity ID 201561396
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Story + reach */}
       <section className="py-16 lg:py-20">
         <div className="container">
@@ -130,103 +227,6 @@ const Donate = () => (
                 </p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Donate */}
-      <section className="py-16 lg:py-20 bg-muted">
-        <div className="container max-w-4xl">
-          <div className="bg-card rounded-2xl shadow-elevated p-8 lg:p-12">
-            <div className="text-center mb-10">
-              <div className="w-12 h-12 rounded-full bg-teal-light flex items-center justify-center mx-auto mb-4">
-                <Heart className="text-primary" size={22} />
-              </div>
-              <h2 className="text-2xl lg:text-3xl font-heading font-extrabold text-foreground">
-                Make a donation
-              </h2>
-              <p className="text-muted-foreground mt-2 max-w-md mx-auto">
-                Choose any amount. You'll be taken to PayPal to complete your
-                gift securely.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-stretch">
-              {/* PayPal button */}
-              <div className="flex flex-col items-center gap-3 md:justify-between">
-                <p className="text-sm font-medium text-foreground">
-                  Donate with PayPal
-                </p>
-                <style>{paypalButtonCss}</style>
-                <form
-                  action={PAYPAL_FORM_ACTION}
-                  method="post"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-grid",
-                    justifyItems: "center",
-                    alignContent: "start",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <input
-                    className={`pp-${PAYPAL_BUTTON_ID}`}
-                    type="submit"
-                    value="Donate Now"
-                  />
-                  <img
-                    src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg"
-                    alt="cards"
-                  />
-                  <section style={{ fontSize: "0.75rem" }}>
-                    {" "}
-                    Powered by{" "}
-                    <img
-                      src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg"
-                      alt="paypal"
-                      style={{ height: "0.875rem", verticalAlign: "middle" }}
-                    />
-                  </section>
-                </form>
-                <p className="text-xs text-muted-foreground text-center">
-                  Choose any amount on the next page.
-                </p>
-              </div>
-              
-              {/* QR code */}
-              <div className="flex flex-col items-center gap-3 md:justify-between">
-                <p className="text-sm font-medium text-foreground">
-                  Or scan to donate
-                </p>
-                <img
-                  src={donateQRImg}
-                  alt="QR code that opens the GYRA donation page on PayPal"
-                  className="w-40 h-40 object-contain bg-card rounded-lg border border-border p-2"
-                />
-                <p className="text-xs text-muted-foreground text-center">
-                  <span className="md:hidden">
-                    Scan with another device, or use the button above.
-                  </span>
-                  <span className="hidden md:inline">
-                    Scan with another device, or use the button on the left.
-                  </span>
-                </p>
-              </div>
-
-            </div>
-
-            <div className="border-t border-border mt-10 pt-6 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-muted-foreground">
-              <span className="flex items-center gap-2">
-                <ShieldCheck size={14} className="text-primary" />
-                Secure payment processed by PayPal
-              </span>
-              <span className="hidden sm:inline">•</span>
-              <span className="flex items-start sm:items-center gap-2">
-                <Sparkles size={14} className="text-primary shrink-0 mt-0.5 sm:mt-0" />
-                GYRA is a registered nonprofit — Charity ID 201561396
-              </span>
-            </div>
           </div>
         </div>
       </section>
