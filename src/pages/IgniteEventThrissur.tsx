@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 const REGISTRATION_URL = "https://forms.gle/czZYHs2W1nPUtcFw8";
+const BROCHURE_URL = "https://drive.google.com/file/d/1DNpkNGwbNskRLsXYmluf4ZfVZEeiVkkX/view?usp=drive_link";
 
 const schedule = [
   { time: "8:00 AM – 9:00 AM", title: "Check-in", detail: "" },
@@ -206,8 +207,8 @@ const IgniteEventThrissur = () => (
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href={brochureAsset.url} target="_blank" rel="noopener noreferrer">
-                <FileDown size={16} className="mr-2" /> Download Brochure (PDF)
+              <a href={BROCHURE_URL} target="_blank" rel="noopener noreferrer">
+                Download Brochure (PDF) <ExternalLink size={16} className="ml-2" />
               </a>
             </Button>
           </div>
