@@ -40,7 +40,7 @@ describe("Donate page", () => {
 });
 
 describe("site navigation", () => {
-  it("places Donate between About and Contact", () => {
+  it("places Events between About and Donate, and Donate before Contact", () => {
     render(
       <MemoryRouter>
         <Navbar />
@@ -48,10 +48,12 @@ describe("site navigation", () => {
     );
     const labels = screen.getAllByRole("link").map((l) => l.textContent?.trim());
     const about = labels.indexOf("About");
+    const events = labels.indexOf("Events");
     const donate = labels.indexOf("Donate");
     const contact = labels.indexOf("Contact");
     expect(about).toBeGreaterThan(-1);
-    expect(donate).toBe(about + 1);
+    expect(events).toBe(about + 1);
+    expect(donate).toBe(events + 1);
     expect(contact).toBe(donate + 1);
   });
 });

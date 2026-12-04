@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Programs", path: "/programs" },
   { label: "Why GYRA", path: "/why-gyra" },
   { label: "About", path: "/about" },
+  { label: "Events", path: "/events" },
   { label: "Donate", path: "/donate" },
   { label: "Contact", path: "/contact" },
 ];
@@ -35,7 +36,7 @@ const Navbar = () => {
               key={link.path}
               to={link.path}
               className={`text-sm font-medium transition-colors hover:text-primary ${
-                location.pathname === link.path
+                (link.path === "/" ? location.pathname === "/" : location.pathname.startsWith(link.path))
                   ? "text-primary"
                   : "text-foreground/70"
               }`}
@@ -68,7 +69,7 @@ const Navbar = () => {
                 to={link.path}
                 onClick={() => setMobileOpen(false)}
                 className={`text-base font-medium transition-colors hover:text-primary ${
-                  location.pathname === link.path
+                  (link.path === "/" ? location.pathname === "/" : location.pathname.startsWith(link.path))
                     ? "text-primary"
                     : "text-foreground/70"
                 }`}
