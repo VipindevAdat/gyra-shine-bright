@@ -180,6 +180,14 @@ const IgniteEventThrissur = () => (
               <div>
                 <p className="text-xs uppercase tracking-wider text-primary-foreground/60">Venue</p>
                 <p className="font-semibold">&ldquo;Sopaanam&rdquo;, Cherpu, Thrissur, Kerala</p>
+                <a
+                  href="https://maps.app.goo.gl/3ZuHvDZVz5hCy3g36"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-teal-light underline-offset-4 hover:underline"
+                >
+                  View on Google Maps <ExternalLink size={14} />
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-3">
